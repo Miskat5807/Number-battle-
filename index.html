@@ -1,0 +1,132 @@
+यहाँ पूरा कोड है। इसे कॉपी करें, GitHub के बॉक्स में पेस्ट करें, और नीचे 'Commit changes' पर क्लिक कर दें।
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MISTRADER - NUMBER BATTLE</
+    <style>
+        :root {
+            --bg: #0d0f12;
+            --surface: #161920;
+            --primary: #00ffcc;
+            --secondary: #7000ff;
+            --text: #f0f4f8;
+            --text-dim: #8a99ad;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            box-sizing: border-box;
+            background: var(--surface);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        h1 {
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0,255,204,0.3);
+        }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #303b4d;
+            background: #0d0f12;
+            color: white;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            background: linear-gradient(135deg, var(--primary), #00b386);
+            color: var(--bg);
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.2s;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .secondary-btn {
+            background: transparent;
+            border: 1px solid var(--secondary);
+            color: var(--primary);
+        }
+        #feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Number Battle</h1>
+        <div id="game-setup">
+            <input type="text" id="room-code" placeholder="Enter 6-Digit Room Code">
+            <button onclick="joinRoom()">Join Room</button>
+            <p>OR</p>
+            <button class="secondary-btn" onclick="startMatchmaking()">Random Matchmaking</button>
+        </div>
+        <div id="game-play" style="display: none;">
+            <input type="number" id="user-guess" placeholder="Your Guess (1-100)">
+            <button onclick="makeGuess()">Submit Guess</button>
+            <div id="feedback"></div>
+        </div>
+    </div>
+    <script>
+        let secret = null;
+        function startMatchmaking() {
+            // Simulated matchmaking
+            secret = Math.floor(Math.random() * 100) + 1;
+            document.getElementById('game-setup').style.display = 'none';
+            document.getElementById('game-play').style.display = 'block';
+            console.log('Match started. Secret set.');
+        }
+        function joinRoom() {
+            const code = document.getElementById('room-code').value;
+            if(code.length === 6) {
+                alert('Joined room ' + code);
+                startMatchmaking();
+            } else {
+                alert('Please enter a valid 6-digit code.');
+            }
+        }
+        function makeGuess() {
+            const guess = parseInt(document.getElementById('user-guess').value);
+            const feedback = document.getElementById('feedback');
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                feedback.innerText = 'Enter a number between 1 and 100';
+                return;
+            }
+            if (guess === secret) {
+                feedback.innerText = 'Correct! You win!';
+                feedback.style.color = 'var(--primary)';
+            } else if (guess < secret) {
+                feedback.innerText = 'Higher!';
+                feedback.style.color = '#ffaa00';
+            } else {
+                feedback.innerText = 'Lower!';
+                feedback.style.color = '#ff3366';
+            }
+        }
+    </script>
+</body>
+</html>
+
